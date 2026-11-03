@@ -1,0 +1,39 @@
+﻿Designator,Quantity,Value,Footprint,Package,MPN,DNP,Mount_Type,Description,KiLib_Generator,LCSC Part,Manufacturer
+12V,1,12V,TestPoint_Pad_D1.5mm,,,Yes,tht,test point,,,
+3V3,1,3V3,TestPoint_Pad_D1.5mm,,,Yes,tht,test point,,,
+5V,1,5V,TestPoint_Pad_D1.5mm,,,Yes,tht,test point,,,
+"C1, C2, C4, C7, C8",5,22u,C_0805_2012Metric,,,,smt,Unpolarized capacitor,SMD_2terminal_chip_molded,C86816,
+"C10, C11, C12, C16",4,100u,CP_Elec_6.3x5.4,,,,smt,Polarized capacitor,capacitor/SMD/elec_round_polarized,C4747964,
+"C13, C14, C15, C3, C5",5,100n,C_0603_1608Metric,,,,smt,Unpolarized capacitor,SMD_2terminal_chip_molded,C14663,
+C6,1,1u,C_0603_1608Metric,,,,smt,Unpolarized capacitor,SMD_2terminal_chip_molded,C5199872,
+D1,1,USBLC6-2SC6,SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL,,USBLC6-2SC6,,smt,USBLC6-2SC6,,C7519,ST(意法半导体)
+"D2, D3",2,SS34,D_SMA,,,,smt,"40V 3A Schottky Diode, SMA",,C8678,
+D4,1,SMBJ15A,SMB_L4.6-W3.6-LS5.3-RD,,SMBJ15A,,smt,,,C83846,Littelfuse(美国力特)
+DC1,1,PJ-002A,DC-IN-TH_PJ-002A,,PJ-002A,,tht,,,C3096082,CUI
+GND,1,GND,TestPoint_Pad_D1.5mm,,,Yes,tht,test point,,,
+J1,1,Servo,PinHeader_1x03_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x03, script generated",connector/pin_header_socket,,
+J11,1,Conn_01x08,PinSocket_1x08_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J12,1,Conn_01x04,PinSocket_1x04_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J13,1,Conn_01x08,PinSocket_1x08_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J15,1,Conn_01x08,PinSocket_1x08_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J16,1,Conn_01x04,PinSocket_1x04_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J2,1,Conn_01x08,PinSocket_1x08_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J3,1,Conn_01x08,PinSocket_1x08_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J5,1,Conn_01x03,PinSocket_1x03_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J6,1,Conn_01x03,PinSocket_1x03_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J7,1,Conn_01x03,PinSocket_1x03_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J8,1,Conn_01x04,PinSocket_1x04_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+J9,1,Conn_01x08,PinSocket_1x08_P2.54mm_Vertical,,,Yes,tht,"Generic connector, single row, 01x08, script generated (kicad-library-utils/schlib/autogen/connector/)",connector/pin_header_socket,,
+PWRM1,1,K7805-2000R3,PWRM-TH_K78XX-2000R3,,K7805-2000R3,,tht,,,C18212380,YLPTEC(易川)
+Q2,1,UMH3N,SOT-363_SC-70-6,,,,smt,"0.1A Ic, 50V Vce, Dual NPN Input Resistor Transistors, SOT-363",package/gullwing,C62892,
+"R1, R10, R12, R2, R7, R9",6,10k,R_0603_1608Metric,,,,smt,Resistor,SMD_2terminal_chip_molded,C98220,
+"R11, R13, R5, R6, R8",5,1k,R_0603_1608Metric,,,,smt,Resistor,SMD_2terminal_chip_molded,C22548,
+"R3, R4",2,5k1,R_0603_1608Metric,,,,smt,Resistor,SMD_2terminal_chip_molded,C2907044,
+RX1,1,RX,PinHeader_1x01_P2.54mm_Vertical,,,Yes,tht,test point,connector/pin_header_socket,,
+"SW2, SW3",2,TS-1088-AR02016,SW-SMD_L3.9-W3.0-P4.45,,TS-1088-AR02016,,smt,,,C720477,XUNPU(讯普)
+TX1,1,TX,PinHeader_1x01_P2.54mm_Vertical,,,Yes,tht,test point,connector/pin_header_socket,,
+U1,1,ESP32-WROOM-32E,WIFI-SMD_ESP32-WROOM-32E,,ESP32-WROOM-32E-N8,,smt,,,C701342,ESPRESSIF(乐鑫)
+U2,1,CH340C,SOP-16_L10.0-W3.9-P1.27-LS6.0-BL,,CH340C,,smt,,,C84681,WCH(南京沁恒)
+U3,1,AMS1117-3.3,SOT-223-3_TabPin2,,,,smt,"1A Low Dropout regulator, positive, 3.3V fixed output, SOT-223",,C6186,
+USB1,1,USB4105-GF-A-120,USB-C-SMD_MC-311D,,USB4105-GF-A-120,,tht,,,C5184243,GCT
+VBUS,1,VBUS,TestPoint_Pad_D1.5mm,,,Yes,tht,test point,,,
