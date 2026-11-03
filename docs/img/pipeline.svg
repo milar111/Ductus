@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 190" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif">
+  <rect width="960" height="190" rx="14" fill="#f6f1e7"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#16213a"/></marker>
+  </defs>
+  <g fill="#16213a" text-anchor="middle">
+    <g stroke="#16213a" stroke-width="1.6" fill="#fffaf0">
+      <rect x="24" y="52" width="150" height="86" rx="10"/>
+      <rect x="226" y="52" width="150" height="86" rx="10"/>
+      <rect x="428" y="52" width="150" height="86" rx="10"/>
+      <rect x="630" y="52" width="150" height="86" rx="10"/>
+      <rect x="832" y="52" width="110" height="86" rx="10"/>
+    </g>
+    <g stroke="#16213a" stroke-width="1.8" marker-end="url(#a)">
+      <line x1="176" y1="95" x2="222" y2="95"/><line x1="378" y1="95" x2="424" y2="95"/>
+      <line x1="580" y1="95" x2="626" y2="95"/><line x1="782" y1="95" x2="828" y2="95"/>
+    </g>
+    <g font-size="17" font-weight="600">
+      <text x="99" y="88">Text</text><text x="301" y="88">LSTM + MDN</text>
+      <text x="503" y="88">Judge</text><text x="705" y="88">Pen file</text>
+      <text x="887" y="88">ESP32</text>
+    </g>
+    <g font-size="13" fill="#4a5470">
+      <text x="99" y="110">"Hello"</text><text x="301" y="110">pen vectors</text>
+      <text x="503" y="110">reads it back,</text><text x="503" y="126">rejects garbage</text>
+      <text x="705" y="110">machine_</text><text x="705" y="126">instructions.txt</text>
+      <text x="887" y="110">3x TMC2209</text><text x="887" y="126">+ pen servo</text>
+    </g>
+    <text x="480" y="32" font-size="15" fill="#4a5470" letter-spacing="2">HOW A SENTENCE BECOMES INK</text>
+    <text x="480" y="170" font-size="13" fill="#4a5470">no images, no pixels: strokes all the way down</text>
+  </g>
+</svg>
