@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+
+# Weights: only the IAM base model and its judge ship with the repo
+*.pth
+*.pt
+*.ckpt
+!checkpoints/pretrained_model.pth
+!checkpoints/recognizer.pth
+
+# Data (regenerate with ./ductus fetch) and your own handwriting
+data/
+iam_raw/
+iam_dataset*.json
+handwriting_*.json
+writers/
+.collect_recovery.json
+.collect_progress.json
+*.journal.jsonl
+
+# Generated output (README images are the exception)
+exports/
+machine_instructions*.txt
+*.png
+!docs/img/*.png
+
+# Firmware build output
+firmware/vbsm_plotter/build/
+firmware/test/test_motion

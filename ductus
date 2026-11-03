@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""ductus -- the one entry point. Everything else lives in a folder.
+
+    ./ductus                       list what can be run
+    ./ductus train --fine-tune ... run src/train_model.py
+    ./ductus export "Hello"        run src/export_vectors.py
+    ./ductus collect               run src/collect_raw.py
+
+Datasets and checkpoints resolve by bare name (see src/_paths.py).
+"""
+import os, runpy, sys
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(ROOT, "src")
+
+ALIASES = {
+    "train": "train_model", "export": "export_vectors", "collect": "collect_raw",
+    "view": "visualize_output", "fetch": "fetch_iam_data", "plot": "send_to_plotter",
+}
+
+
+def _scripts(d):
+    return sorted(f[:-3] for f in os.listdir(d)
+                  if f.endswith(".py") and not f.startswith("_"))
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__.strip())
+        print(f"\npipeline (src/):\n  " + "  ".join(_scripts(SRC)))
+        print("\naliases:\n  " + "  ".join(f"{k}={v}" for k, v in ALIASES.items()))
+        return
+    name = ALIASES.get(sys.argv[1], sys.argv[1]).removesuffix(".py")
+    path = os.path.join(SRC, name + ".py")
+    if os.path.exists(path):
+        sys.path.insert(0, SRC)
+        sys.path.insert(0, ROOT)
+        sys.argv = [path] + sys.argv[2:]
+        runpy.run_path(path, run_name="__main__")
+        return
+    sys.exit(f"ductus: no script named {name!r}. Run ./ductus for the list.")
+
+
+if __name__ == "__main__":
+    main()
