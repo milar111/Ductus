@@ -74,14 +74,69 @@ The base model and the judge are in the repo, so there is nothing else to downlo
 ## The plotter
 
 <div align="center">
+<img src="docs/img/plotter.jpg" alt="The Ductus plotter writing a page" width="860">
+<br><sub>Two motors, four steel shafts and a pen. Fewer parts, fewer things to break.</sub>
+</div>
+
+The carriage is a cross that slides on plain 8 mm shafts with LM8UU bearings: two 500 mm shafts for X, two 400 mm for Y. Both NEMA 17 motors sit at the ends of the X axis and drive one GT2 belt through idlers in the carriage, and a small servo lifts the pen between strokes through a linkage.
+
+<div align="center">
+<img src="docs/img/exploded.jpg" alt="Exploded view of the plotter with numbered parts" width="100%">
+</div>
+
+### Printed parts
+
+Ten STL files in [`hardware/stl/`](hardware/stl/), in millimetres. PLA is fine, about 150 to 250 g in total.
+
+| File | Print |
+|------|:-----:|
+| `01_motor_holder_left.stl` | 1 |
+| `02_motor_holder_right_mirrored.stl` | 1 |
+| `03_carriage_top.stl` | 1 |
+| `04_carriage_middle_4_blocks.stl` | 1 (4 blocks) |
+| `05_carriage_bottom.stl` | 1 |
+| `06_y_end_idler_cap.stl` | 1 |
+| `07_pen_end_servo_mount.stl` | 1 |
+| `08_pen_holder_link_A.stl` | 1 |
+| `09_pen_holder_link_B.stl` | 1 |
+| `10_pen_holder_link_C.stl` | 1 |
+
+### Everything else
+
+| Part | Qty |
+|------|:---:|
+| Ductus board (below) | 1 |
+| TMC2209 driver, StepStick (MKS V2.0) | 3 |
+| NEMA 17 stepper, 17HS8401 | 2 |
+| Servo (pen lift) | 1 |
+| 8 mm linear shaft, 500 mm | 2 |
+| 8 mm linear shaft, 400 mm | 2 |
+| LM8UU linear bearing | 8 |
+| F623ZZ flange bearing | 10 |
+| GT2 20T pulley, 5 mm bore | 2 |
+| GT2 belt, 6 mm | ~2.1 m |
+| M3 x 25 mm bolt + nut (carriage) | 4 |
+| 12 V 3 A power supply | 1 |
+
+### The board
+
+<div align="center">
+<img src="docs/img/boards.jpg" alt="Assembled and bare Ductus boards, wire and the servo" width="720">
+<br><br>
 <img src="docs/img/pcb-top.png" alt="The plotter board, top" width="49%">
 <img src="docs/img/pcb-bottom.png" alt="The plotter board, bottom" width="49%">
-<br><br>
+</div>
+
+One board runs everything: an ESP32-WROOM-32E, USB-C through a CH340 for flashing, a 12 V input with a 5 V regulator, three sockets for StepStick TMC2209 drivers so a driver can be swapped in seconds, and a servo header. The boards were made and assembled by [PCBWay](https://www.pcbway.com/), who sponsored this project, and all three motors moved the right way on the first power-up.
+
+KiCad schematic, board and fab files (Gerbers, BOM, positions) are in [`hardware/pcb/`](hardware/pcb/), the firmware is in [`firmware/`](firmware/).
+
+<div align="center">
 <img src="docs/img/ui.jpg" alt="The plotter's own web page" width="720">
 <br><sub>The board runs its own web page for jogging, calibrating and plotting.</sub>
 </div>
 
-KiCad schematic, board and fab files are in [`hardware/pcb/`](hardware/pcb/), the firmware is in [`firmware/`](firmware/). **[Build guide with every step](docs/BUILD.md)**.
+**[Build guide with every step](docs/BUILD.md)**.
 
 ```bash
 ./ductus export "Hello Ductus" --bias 1.3

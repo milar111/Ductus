@@ -14,6 +14,15 @@ From an empty bench to handwriting on paper. Seven steps.
 | NEMA17 steppers, 1.8° | 17HS8401 |
 | Hobby servo | the pen lift |
 | 12 V 3 A supply | motors |
+| Printed parts | 10 STL files in [`hardware/stl/`](../hardware/stl/) |
+| 8 mm linear shafts | 2x 500 mm (X), 2x 400 mm (Y) |
+| Bearings | 8x LM8UU, 10x F623ZZ flange |
+| Belt and pulleys | GT2 6 mm belt (~2.1 m), 2x GT2 20T, 5 mm bore |
+| Bolts | 4x M3 x 25 mm + nuts (carriage) |
+
+<div align="center">
+<img src="img/exploded.jpg" alt="Exploded view" width="100%">
+</div>
 
 ## 2. The board
 
@@ -35,8 +44,16 @@ Over USB, once. No libraries needed.
 
 ```bash
 arduino-cli core install esp32:esp32
-arduino-cli compile --fqbn esp32:esp32:esp32 firmware/vbsm_plotter
-arduino-cli upload  --fqbn esp32:esp32:esp32 -p /dev/cu.usbserial-XXXX firmware/vbsm_plotter
+arduino-cli compile --fqbn esp32:esp32:esp32:FlashSize=8M firmware/vbsm_plotter
+arduino-cli upload  --fqbn esp32:esp32:esp32:FlashSize=8M -p /dev/cu.usbserial-XXXX firmware/vbsm_plotter
+```
+
+The board has 8 MB of flash. `firmware/vbsm_plotter/partitions.csv` splits it into two app slots and a 4 MB file system for saved jobs (the **Shots** list on the page). Saved jobs live in `/lib` on the plotter, as `.txt` or gzipped `.txt.gz`. Add one from the page (File tab, "also save it in Shots"), or build a whole file system image and flash it:
+
+```bash
+mkdir -p fs/lib && gzip -9nc job.txt > fs/lib/My_job.txt.gz
+mklittlefs -c fs -b 4096 -p 256 -s 0x420000 fs.bin
+esptool --port /dev/cu.usbserial-XXXX write-flash 0x3D0000 fs.bin
 ```
 
 Later updates can go over WiFi from the plotter's page: Diagnostics, Update firmware.
